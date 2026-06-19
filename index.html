@@ -1,0 +1,2430 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NaturBoost - প্রাকৃতিক স্বাস্থ্য সম্পূরক | শক্তি বাড়ান প্রাকৃতিকভাবে</title>
+    <meta name="description" content="১০০% প্রাকৃতিক ও অর্গানিক হেলথ সাপ্লিমেন্ট। শক্তি, রোগ প্রতিরোধ ক্ষমতা ও সুস্বাস্থ্যের জন্য NaturBoost।">
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* ==================== রিসেট ও বেস ==================== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #16a34a;
+            --primary-dark: #15803d;
+            --primary-light: #22c55e;
+            --primary-50: #f0fdf4;
+            --primary-100: #dcfce7;
+            --primary-200: #bbf7d0;
+            --accent: #065f46;
+            --white: #ffffff;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+            --shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            --shadow-md: 0 10px 15px -3px rgba(0,0,0,0.1);
+            --shadow-lg: 0 20px 25px -5px rgba(0,0,0,0.1);
+            --shadow-xl: 0 25px 50px -12px rgba(0,0,0,0.25);
+            --radius: 12px;
+            --radius-lg: 20px;
+            --radius-full: 9999px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            color: var(--gray-800);
+            background: var(--white);
+            overflow-x: hidden;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ==================== প্রিলোডার ==================== */
+        .preloader {
+            position: fixed;
+            inset: 0;
+            background: var(--white);
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 20px;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+        .preloader.hide {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .preloader-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid var(--primary-100);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        .preloader-text {
+            font-size: 1.1rem;
+            color: var(--primary);
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ==================== নেভবার ==================== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 16px 0;
+            transition: var(--transition);
+            background: transparent;
+        }
+
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+            padding: 10px 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.1rem;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--gray-600);
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover { color: var(--primary); }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+            border-radius: 1px;
+        }
+
+        .nav-links a:hover::after { width: 100%; }
+
+        .nav-cta {
+            background: var(--primary) !important;
+            color: var(--white) !important;
+            padding: 10px 24px;
+            border-radius: var(--radius-full);
+            font-weight: 600 !important;
+        }
+
+        .nav-cta::after { display: none !important; }
+
+        .nav-cta:hover {
+            background: var(--primary-dark) !important;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(22, 163, 74, 0.3);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+            padding: 5px;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            width: 24px;
+            height: 2.5px;
+            background: var(--gray-700);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(6px, -6px); }
+
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 280px;
+            height: 100vh;
+            background: var(--white);
+            z-index: 1000;
+            padding: 90px 30px 30px;
+            transition: right 0.35s ease;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .mobile-menu.active { right: 0; }
+
+        .mobile-menu a {
+            display: block;
+            padding: 14px 0;
+            color: var(--gray-700);
+            text-decoration: none;
+            font-size: 1.05rem;
+            font-weight: 500;
+            border-bottom: 1px solid var(--gray-100);
+            transition: var(--transition);
+        }
+
+        .mobile-menu a:hover {
+            color: var(--primary);
+            padding-left: 8px;
+        }
+
+        .mobile-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.3);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .mobile-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* ==================== হিরো সেকশন ==================== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--primary-50) 0%, var(--white) 50%, var(--primary-50) 100%);
+        }
+
+        .hero-bg-pattern {
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(circle at 1px 1px, rgba(22, 163, 74, 0.04) 1px, transparent 0);
+            background-size: 40px 40px;
+        }
+
+        .hero-shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.35;
+            animation: heroFloat 15s ease-in-out infinite;
+        }
+
+        .hero-shape-1 {
+            width: 450px;
+            height: 450px;
+            background: var(--primary-200);
+            top: -120px;
+            right: -80px;
+        }
+
+        .hero-shape-2 {
+            width: 300px;
+            height: 300px;
+            background: var(--primary-100);
+            bottom: -80px;
+            left: -60px;
+            animation-delay: 5s;
+        }
+
+        .hero-shape-3 {
+            width: 200px;
+            height: 200px;
+            background: rgba(34, 197, 94, 0.15);
+            top: 40%;
+            right: 30%;
+            animation-delay: 10s;
+        }
+
+        @keyframes heroFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(20px, -20px) scale(1.05); }
+            66% { transform: translate(-15px, 15px) scale(0.95); }
+        }
+
+        .leaf-particles {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .leaf {
+            position: absolute;
+            opacity: 0;
+            animation: leafFall linear infinite;
+        }
+
+        @keyframes leafFall {
+            0% { transform: translateY(-20px) rotate(0deg) translateX(0); opacity: 0; }
+            10% { opacity: 0.4; }
+            90% { opacity: 0.2; }
+            100% { transform: translateY(100vh) rotate(360deg) translateX(80px); opacity: 0; }
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content { max-width: 560px; }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--primary-100);
+            color: var(--primary-dark);
+            padding: 8px 18px;
+            border-radius: var(--radius-full);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .hero-badge i {
+            font-size: 0.75rem;
+            animation: pulse2 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse2 {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            line-height: 1.25;
+            color: var(--gray-900);
+            margin-bottom: 20px;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .hero h1 .highlight {
+            color: var(--primary);
+            position: relative;
+        }
+
+        .hero h1 .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: 0;
+            width: 100%;
+            height: 12px;
+            background: var(--primary-200);
+            z-index: -1;
+            border-radius: 2px;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: var(--gray-500);
+            line-height: 1.8;
+            margin-bottom: 32px;
+            animation: fadeInUp 0.8s ease 0.6s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+            animation: fadeInUp 0.8s ease 0.8s both;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 32px;
+            border-radius: var(--radius-full);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            text-decoration: none;
+            font-family: inherit;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+            box-shadow: 0 4px 14px rgba(22, 163, 74, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(22, 163, 74, 0.35);
+        }
+
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.5s, height 0.5s;
+        }
+
+        .btn-primary:active::after {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--gray-700);
+            border: 2px solid var(--gray-200);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .hero-trust {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            animation: fadeInUp 0.8s ease 1s both;
+        }
+
+        .trust-avatars { display: flex; }
+
+        .trust-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 3px solid var(--white);
+            margin-left: -10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .trust-avatar:first-child { margin-left: 0; }
+        .trust-avatar:nth-child(1) { background: var(--primary); }
+        .trust-avatar:nth-child(2) { background: #3b82f6; }
+        .trust-avatar:nth-child(3) { background: #f59e0b; }
+        .trust-avatar:nth-child(4) { background: #ef4444; }
+        .trust-avatar:nth-child(5) { background: var(--gray-100); color: var(--gray-600); font-size: 0.6rem; }
+
+        .trust-text {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+        }
+
+        .trust-text strong { color: var(--gray-800); }
+
+        .trust-stars {
+            color: #f59e0b;
+            font-size: 0.75rem;
+        }
+
+        /* হিরো ইমেজ সাইড */
+        .hero-visual {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeInUp 0.8s ease 0.5s both;
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+            width: 420px;
+            height: 420px;
+        }
+
+        .hero-image-bg {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--primary-100), var(--primary-200));
+            border-radius: 50%;
+            animation: morphBg 8s ease-in-out infinite;
+        }
+
+        @keyframes morphBg {
+            0%, 100% { border-radius: 50%; }
+            25% { border-radius: 60% 40% 55% 45%; }
+            50% { border-radius: 45% 55% 40% 60%; }
+            75% { border-radius: 55% 45% 60% 40%; }
+        }
+
+        .hero-product-img {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10rem;
+            filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.1));
+            animation: productFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes productFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .float-badge {
+            position: absolute;
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 12px 16px;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 3;
+            animation: badgeFloat 3s ease-in-out infinite;
+        }
+
+        .float-badge-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+
+        .float-badge-text {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--gray-700);
+        }
+
+        .float-badge-text span {
+            display: block;
+            font-size: 0.65rem;
+            font-weight: 400;
+            color: var(--gray-400);
+        }
+
+        .badge-1 { top: 40px; right: -20px; }
+        .badge-1 .float-badge-icon { background: var(--primary-100); color: var(--primary); }
+        .badge-2 { bottom: 80px; left: -30px; animation-delay: 1.5s; }
+        .badge-2 .float-badge-icon { background: #fef3c7; color: #f59e0b; }
+        .badge-3 { bottom: 20px; right: 20px; animation-delay: 3s; }
+        .badge-3 .float-badge-icon { background: #ede9fe; color: #8b5cf6; }
+
+        @keyframes badgeFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* ==================== ট্রাস্ট বার ==================== */
+        .trust-bar {
+            background: var(--gray-50);
+            padding: 35px 0;
+            border-top: 1px solid var(--gray-100);
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .trust-bar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .trust-bar-label {
+            font-size: 0.82rem;
+            color: var(--gray-400);
+            letter-spacing: 1px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .trust-logos {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .trust-logo-item {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--gray-300);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .trust-logo-item:hover { color: var(--gray-500); }
+        .trust-logo-item i { font-size: 1.3rem; }
+
+        /* ==================== কমন সেকশন ==================== */
+        .section { padding: 100px 0; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 60px;
+        }
+
+        .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--primary-100);
+            color: var(--primary-dark);
+            padding: 6px 16px;
+            border-radius: var(--radius-full);
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: 2.3rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 14px;
+            line-height: 1.3;
+        }
+
+        .section-subtitle {
+            font-size: 1.05rem;
+            color: var(--gray-500);
+            line-height: 1.8;
+        }
+
+        /* ==================== ফিচার্স / উপকারিতা ==================== */
+        .features { background: var(--white); }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .feature-card {
+            padding: 35px 28px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--gray-100);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            background: var(--white);
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+            transform-origin: left;
+        }
+
+        .feature-card:hover::before { transform: scaleX(1); }
+
+        .feature-card:hover {
+            border-color: var(--primary-200);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-5px);
+        }
+
+        .feature-icon-wrapper {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            margin-bottom: 18px;
+            transition: var(--transition);
+        }
+
+        .feature-card:nth-child(1) .feature-icon-wrapper { background: var(--primary-100); color: var(--primary); }
+        .feature-card:nth-child(2) .feature-icon-wrapper { background: #fef3c7; color: #d97706; }
+        .feature-card:nth-child(3) .feature-icon-wrapper { background: #ede9fe; color: #7c3aed; }
+        .feature-card:nth-child(4) .feature-icon-wrapper { background: #fee2e2; color: #dc2626; }
+        .feature-card:nth-child(5) .feature-icon-wrapper { background: #dbeafe; color: #2563eb; }
+        .feature-card:nth-child(6) .feature-icon-wrapper { background: #d1fae5; color: #059669; }
+
+        .feature-card:hover .feature-icon-wrapper { transform: scale(1.1); }
+
+        .feature-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: var(--gray-500);
+            font-size: 0.92rem;
+            line-height: 1.7;
+        }
+
+        /* ==================== প্রোডাক্ট সেকশন ==================== */
+        .product-section { background: var(--gray-50); }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .product-image-container {
+            position: relative;
+            background: linear-gradient(135deg, var(--primary-50), var(--primary-100));
+            border-radius: var(--radius-lg);
+            padding: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 420px;
+            overflow: hidden;
+        }
+
+        .product-image-container::before {
+            content: '';
+            position: absolute;
+            inset: 12px;
+            border: 2px dashed var(--primary-200);
+            border-radius: var(--radius-lg);
+            opacity: 0.5;
+        }
+
+        .product-main-img {
+            font-size: 11rem;
+            filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.1));
+            animation: productFloat 4s ease-in-out infinite;
+            position: relative;
+            z-index: 1;
+        }
+
+        .product-offer-tag {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #dc2626;
+            color: white;
+            padding: 8px 18px;
+            border-radius: var(--radius-full);
+            font-size: 0.85rem;
+            font-weight: 700;
+            z-index: 2;
+            animation: pulse2 2s ease-in-out infinite;
+        }
+
+        .product-info-side { padding: 10px 0; }
+
+        .product-category {
+            display: inline-block;
+            background: var(--primary-100);
+            color: var(--primary-dark);
+            padding: 5px 14px;
+            border-radius: var(--radius-full);
+            font-size: 0.78rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .product-name {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .product-stars { color: #f59e0b; font-size: 0.85rem; }
+
+        .product-rating-text {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+        }
+
+        .product-description {
+            color: var(--gray-500);
+            font-size: 0.95rem;
+            line-height: 1.8;
+            margin-bottom: 22px;
+        }
+
+        .product-features-list {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .product-features-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 9px 0;
+            font-size: 0.92rem;
+            color: var(--gray-600);
+        }
+
+        .product-features-list li i {
+            width: 22px;
+            height: 22px;
+            background: var(--primary-100);
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.6rem;
+            min-width: 22px;
+        }
+
+        .product-pricing {
+            display: flex;
+            align-items: baseline;
+            gap: 14px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .product-current-price {
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .product-old-price {
+            font-size: 1.1rem;
+            color: var(--gray-400);
+            text-decoration: line-through;
+        }
+
+        .product-save {
+            background: #fef3c7;
+            color: #92400e;
+            padding: 4px 12px;
+            border-radius: var(--radius-full);
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .product-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .product-quantity {
+            display: flex;
+            align-items: center;
+            border: 2px solid var(--gray-200);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+        }
+
+        .qty-btn {
+            width: 44px;
+            height: 44px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--gray-600);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+
+        .qty-btn:hover { background: var(--gray-100); }
+
+        .qty-value {
+            width: 40px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--gray-800);
+        }
+
+        /* ==================== উপাদান ==================== */
+        .ingredients { background: var(--white); }
+
+        .ingredients-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .ingredient-card {
+            text-align: center;
+            padding: 28px 18px;
+            border-radius: var(--radius-lg);
+            background: var(--gray-50);
+            border: 1px solid var(--gray-100);
+            transition: var(--transition);
+        }
+
+        .ingredient-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary-200);
+        }
+
+        .ingredient-emoji {
+            font-size: 2.8rem;
+            margin-bottom: 14px;
+            display: block;
+        }
+
+        .ingredient-card h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 6px;
+        }
+
+        .ingredient-card p {
+            font-size: 0.82rem;
+            color: var(--gray-500);
+            line-height: 1.6;
+        }
+
+        /* ==================== কিভাবে ব্যবহার করবেন ==================== */
+        .how-to-use { background: var(--gray-50); }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            position: relative;
+        }
+
+        .steps-grid::before {
+            content: '';
+            position: absolute;
+            top: 42px;
+            left: 16%;
+            right: 16%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary-200), var(--primary), var(--primary-200));
+        }
+
+        .step-card {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-number {
+            width: 82px;
+            height: 82px;
+            border-radius: 50%;
+            background: var(--white);
+            border: 3px solid var(--primary-200);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2.2rem;
+            transition: var(--transition);
+        }
+
+        .step-card:hover .step-number {
+            background: var(--primary-100);
+            border-color: var(--primary);
+            transform: scale(1.1);
+        }
+
+        .step-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 8px;
+        }
+
+        .step-card p {
+            font-size: 0.88rem;
+            color: var(--gray-500);
+            line-height: 1.7;
+            max-width: 260px;
+            margin: 0 auto;
+        }
+
+        /* ==================== রিভিউ ==================== */
+        .reviews { background: var(--white); }
+
+        .reviews-stats {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            padding: 30px;
+            background: var(--gray-50);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--gray-100);
+            max-width: 600px;
+            margin: 0 auto 50px;
+        }
+
+        .reviews-big-number { text-align: center; }
+
+        .reviews-big-number .number {
+            font-size: 3.2rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            line-height: 1;
+        }
+
+        .reviews-big-number .stars {
+            color: #f59e0b;
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        .reviews-big-number .count {
+            font-size: 0.82rem;
+            color: var(--gray-400);
+            margin-top: 4px;
+        }
+
+        .reviews-bars { flex: 1; }
+
+        .review-bar-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 5px;
+        }
+
+        .review-bar-label {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+            width: 15px;
+            font-weight: 600;
+        }
+
+        .review-bar-track {
+            flex: 1;
+            height: 8px;
+            background: var(--gray-100);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+        }
+
+        .review-bar-fill {
+            height: 100%;
+            background: #f59e0b;
+            border-radius: var(--radius-full);
+            transition: width 1s ease;
+        }
+
+        .review-bar-percent {
+            font-size: 0.75rem;
+            color: var(--gray-400);
+            width: 35px;
+            text-align: right;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .review-card {
+            background: var(--gray-50);
+            border: 1px solid var(--gray-100);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            transition: var(--transition);
+        }
+
+        .review-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-3px);
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .review-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .review-card:nth-child(1) .review-avatar { background: var(--primary); }
+        .review-card:nth-child(2) .review-avatar { background: #3b82f6; }
+        .review-card:nth-child(3) .review-avatar { background: #f59e0b; }
+
+        .review-info h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--gray-800);
+        }
+
+        .review-info span {
+            font-size: 0.78rem;
+            color: var(--gray-400);
+        }
+
+        .review-stars {
+            color: #f59e0b;
+            font-size: 0.82rem;
+            margin-bottom: 12px;
+        }
+
+        .review-verified {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.72rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-left: 8px;
+        }
+
+        .review-text {
+            color: var(--gray-600);
+            font-size: 0.92rem;
+            line-height: 1.75;
+        }
+
+        .review-text::before {
+            content: '"';
+            font-size: 1.5rem;
+            color: var(--primary-200);
+            font-weight: 700;
+        }
+
+        /* ==================== CTA সেকশন ==================== */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary), var(--primary-light));
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-pattern {
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.07) 1px, transparent 0);
+            background-size: 30px 30px;
+        }
+
+        .cta-content {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-content h2 {
+            font-size: 2.3rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 14px;
+        }
+
+        .cta-content p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            max-width: 520px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-white {
+            background: var(--white);
+            color: var(--primary);
+            padding: 15px 32px;
+            border-radius: var(--radius-full);
+            font-size: 1rem;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+
+        .btn-white:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-ghost {
+            background: rgba(255, 255, 255, 0.15);
+            color: var(--white);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 15px 32px;
+            border-radius: var(--radius-full);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+
+        .btn-ghost:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+        }
+
+        /* ==================== যোগাযোগ ==================== */
+        .contact-section { background: var(--gray-50); }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .contact-info h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 14px;
+        }
+
+        .contact-info > p {
+            color: var(--gray-500);
+            line-height: 1.8;
+            margin-bottom: 28px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        .contact-item-icon {
+            width: 48px;
+            height: 48px;
+            min-width: 48px;
+            border-radius: 12px;
+            background: var(--primary-100);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .contact-item-text label {
+            display: block;
+            font-size: 0.78rem;
+            color: var(--gray-400);
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+
+        .contact-item-text a,
+        .contact-item-text p {
+            color: var(--gray-700);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .contact-item-text a:hover { color: var(--primary); }
+
+        .social-links {
+            display: flex;
+            gap: 10px;
+            margin-top: 28px;
+        }
+
+        .social-link {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--gray-100);
+            color: var(--gray-500);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        .contact-form {
+            background: var(--white);
+            border: 1px solid var(--gray-100);
+            border-radius: var(--radius-lg);
+            padding: 36px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-group { margin-bottom: 18px; }
+
+        .form-group label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--gray-700);
+            margin-bottom: 7px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 13px 16px;
+            border: 1.5px solid var(--gray-200);
+            border-radius: var(--radius);
+            font-size: 0.92rem;
+            font-family: inherit;
+            color: var(--gray-800);
+            background: var(--white);
+            transition: var(--transition);
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.1);
+        }
+
+        .form-group textarea { resize: vertical; min-height: 100px; }
+        .form-group select option { background: var(--white); }
+
+        .form-submit-btn { width: 100%; justify-content: center; }
+
+        /* ==================== ফুটার ==================== */
+        .footer {
+            background: var(--gray-900);
+            padding: 60px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 35px;
+            padding-bottom: 35px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .footer-brand .nav-logo {
+            margin-bottom: 14px;
+            display: inline-flex;
+        }
+
+        .footer-brand p {
+            color: var(--gray-400);
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        .footer-col h4 {
+            color: var(--white);
+            font-size: 0.92rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .footer-col a {
+            display: block;
+            color: var(--gray-400);
+            text-decoration: none;
+            font-size: 0.9rem;
+            padding: 5px 0;
+            transition: var(--transition);
+        }
+
+        .footer-col a:hover {
+            color: var(--primary-light);
+            padding-left: 5px;
+        }
+
+        .footer-newsletter p {
+            color: var(--gray-400);
+            font-size: 0.9rem;
+            margin-bottom: 14px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 8px;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--white);
+            font-size: 0.88rem;
+            font-family: inherit;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .newsletter-form input:focus { border-color: var(--primary); }
+        .newsletter-form input::placeholder { color: var(--gray-500); }
+
+        .newsletter-form button {
+            padding: 12px 20px;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+
+        .newsletter-form button:hover { background: var(--primary-dark); }
+
+        .footer-bottom {
+            padding-top: 20px;
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            color: var(--gray-500);
+            font-size: 0.82rem;
+        }
+
+        .footer-bottom a {
+            color: var(--primary-light);
+            text-decoration: none;
+        }
+
+        /* ==================== ব্যাক টু টপ ==================== */
+        .back-to-top {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            width: 48px;
+            height: 48px;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(22, 163, 74, 0.3);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        /* ==================== হোয়াটসঅ্যাপ ==================== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 28px;
+            left: 28px;
+            z-index: 100;
+        }
+
+        .whatsapp-link {
+            width: 56px;
+            height: 56px;
+            background: #25d366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.6rem;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            transition: var(--transition);
+            animation: whatsappBounce 3s ease-in-out infinite;
+        }
+
+        .whatsapp-link:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 25px rgba(37, 211, 102, 0.5);
+        }
+
+        @keyframes whatsappBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .whatsapp-tooltip {
+            position: absolute;
+            bottom: 66px;
+            left: 0;
+            background: var(--white);
+            color: var(--gray-700);
+            padding: 8px 14px;
+            border-radius: var(--radius);
+            font-size: 0.8rem;
+            font-weight: 600;
+            white-space: nowrap;
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            transform: translateY(5px);
+            transition: var(--transition);
+        }
+
+        .whatsapp-tooltip::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 20px;
+            width: 12px;
+            height: 12px;
+            background: var(--white);
+            transform: rotate(45deg);
+        }
+
+        .whatsapp-float:hover .whatsapp-tooltip {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==================== এনিমেশন ==================== */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==================== রেস্পন্সিভ ==================== */
+        @media (max-width: 1024px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 40px;
+            }
+            .hero-content { max-width: 100%; }
+            .hero-buttons { justify-content: center; }
+            .hero-trust { justify-content: center; }
+            .hero-image-wrapper { width: 300px; height: 300px; margin: 0 auto; }
+            .hero-product-img { font-size: 8rem; }
+            .features-grid { grid-template-columns: repeat(2, 1fr); }
+            .product-grid { grid-template-columns: 1fr; gap: 40px; }
+            .ingredients-grid { grid-template-columns: repeat(2, 1fr); }
+            .reviews-grid { grid-template-columns: repeat(2, 1fr); }
+            .contact-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .hero { min-height: auto; padding: 110px 0 60px; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero-image-wrapper { width: 250px; height: 250px; }
+            .hero-product-img { font-size: 6rem; }
+            .float-badge { display: none; }
+            .section { padding: 70px 0; }
+            .section-title { font-size: 1.8rem; }
+            .features-grid { grid-template-columns: 1fr; }
+            .steps-grid { grid-template-columns: 1fr; gap: 35px; }
+            .steps-grid::before { display: none; }
+            .reviews-grid { grid-template-columns: 1fr; }
+            .reviews-stats { flex-direction: column; gap: 20px; }
+            .form-row { grid-template-columns: 1fr; }
+            .product-name { font-size: 1.6rem; }
+            .cta-content h2 { font-size: 1.8rem; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .hero-buttons { flex-direction: column; align-items: center; }
+            .btn { width: 100%; justify-content: center; }
+            .trust-logos { gap: 20px; }
+            .trust-logo-item { font-size: 0.9rem; }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 1.75rem; }
+            .hero-description { font-size: 0.95rem; }
+            .product-image-container { padding: 35px; min-height: 280px; }
+            .product-main-img { font-size: 7rem; }
+            .product-current-price { font-size: 2rem; }
+            .cta-content h2 { font-size: 1.5rem; }
+            .contact-form { padding: 24px; }
+            .ingredients-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .ingredient-card { padding: 20px 12px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- প্রিলোডার -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-spinner"></div>
+        <div class="preloader-text">🌿 NaturBoost</div>
+    </div>
+
+    <!-- নেভবার -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <div class="logo-icon"><i class="fas fa-leaf"></i></div>
+                NaturBoost
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">হোম</a></li>
+                <li><a href="#features">উপকারিতা</a></li>
+                <li><a href="#product">প্রোডাক্ট</a></li>
+                <li><a href="#reviews">রিভিউ</a></li>
+                <li><a href="#contact">যোগাযোগ</a></li>
+                <li><a href="#product" class="nav-cta"><i class="fas fa-shopping-cart"></i> অর্ডার করুন</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- মোবাইল মেনু -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#home" onclick="closeMobileMenu()">🏠 হোম</a>
+        <a href="#features" onclick="closeMobileMenu()">✨ উপকারিতা</a>
+        <a href="#product" onclick="closeMobileMenu()">💊 প্রোডাক্ট</a>
+        <a href="#ingredients" onclick="closeMobileMenu()">🌿 উপাদান</a>
+        <a href="#reviews" onclick="closeMobileMenu()">⭐ রিভিউ</a>
+        <a href="#contact" onclick="closeMobileMenu()">📞 যোগাযোগ</a>
+        <a href="#product" onclick="closeMobileMenu()" style="color:var(--primary);font-weight:700;">🛒 এখনই অর্ডার করুন</a>
+    </div>
+    <div class="mobile-overlay" id="mobileOverlay" onclick="closeMobileMenu()"></div>
+
+    <!-- হিরো সেকশন -->
+    <section class="hero" id="home">
+        <div class="hero-bg-pattern"></div>
+        <div class="hero-shape hero-shape-1"></div>
+        <div class="hero-shape hero-shape-2"></div>
+        <div class="hero-shape hero-shape-3"></div>
+        <div class="leaf-particles" id="leafParticles"></div>
+
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-seedling"></i>
+                    ১০০% প্রাকৃতিক ও অর্গানিক
+                </div>
+                <h1>
+                    আপনার <span class="highlight">শক্তি</span> বাড়ান প্রাকৃতিকভাবে
+                </h1>
+                <p class="hero-description">
+                    প্রকৃতির শক্তিতে তৈরি আমাদের প্রিমিয়াম হেলথ সাপ্লিমেন্ট। আপনার শরীরের শক্তি, রোগ প্রতিরোধ ক্ষমতা ও সার্বিক সুস্থতার জন্য সম্পূর্ণ অর্গানিক উপাদান দিয়ে তৈরি।
+                </p>
+                <div class="hero-buttons">
+                    <a href="#product" class="btn btn-primary">
+                        <i class="fas fa-shopping-bag"></i> এখনই কিনুন — ৳১,৪৯০
+                    </a>
+                    <a href="#features" class="btn btn-outline">
+                        <i class="fas fa-arrow-down"></i> বিস্তারিত দেখুন
+                    </a>
+                </div>
+                <div class="hero-trust">
+                    <div class="trust-avatars">
+                        <div class="trust-avatar">আ.হ</div>
+                        <div class="trust-avatar">স.র</div>
+                        <div class="trust-avatar">ম.ক</div>
+                        <div class="trust-avatar">ফ.আ</div>
+                        <div class="trust-avatar">২K+</div>
+                    </div>
+                    <div class="trust-text">
+                        <div class="trust-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <strong>২,০০০+</strong> সন্তুষ্ট গ্রাহক
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="hero-image-wrapper">
+                    <div class="hero-image-bg"></div>
+                    <div class="hero-product-img">🌿</div>
+                    <div class="float-badge badge-1">
+                        <div class="float-badge-icon"><i class="fas fa-shield-alt"></i></div>
+                        <div class="float-badge-text">ল্যাব টেস্টেড<span>১০০% নিরাপদ</span></div>
+                    </div>
+                    <div class="float-badge badge-2">
+                        <div class="float-badge-icon"><i class="fas fa-award"></i></div>
+                        <div class="float-badge-text">প্রিমিয়াম<span>সেরা মান</span></div>
+                    </div>
+                    <div class="float-badge badge-3">
+                        <div class="float-badge-icon"><i class="fas fa-bolt"></i></div>
+                        <div class="float-badge-text">দ্রুত ফলাফল<span>৭ দিনে</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ট্রাস্ট বার -->
+    <div class="trust-bar">
+        <div class="trust-bar-container">
+            <div class="trust-bar-label">বিশ্বস্ত প্রতিষ্ঠান দ্বারা স্বীকৃত</div>
+            <div class="trust-logos">
+                <div class="trust-logo-item"><i class="fas fa-hospital"></i> হেলথকেয়ার বিডি</div>
+                <div class="trust-logo-item"><i class="fas fa-mortar-pestle"></i> ফার্মালাইফ</div>
+                <div class="trust-logo-item"><i class="fas fa-heartbeat"></i> ভাইটালকেয়ার</div>
+                <div class="trust-logo-item"><i class="fas fa-dna"></i> বায়োনেচার</div>
+                <div class="trust-logo-item"><i class="fas fa-flask"></i> নিউট্রিল্যাব</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- উপকারিতা -->
+    <section class="section features" id="features">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <div class="section-tag"><i class="fas fa-star"></i> প্রধান উপকারিতা</div>
+                <h2 class="section-title">কেন NaturBoost বেছে নেবেন?</h2>
+                <p class="section-subtitle">আমাদের সতর্কতার সাথে তৈরি সাপ্লিমেন্ট প্রতিদিন আপনার স্বাস্থ্য ও সুস্থতায় দারুণ ভূমিকা রাখে।</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon-wrapper"><i class="fas fa-bolt"></i></div>
+                    <h3>⚡ শক্তি বৃদ্ধি করে</h3>
+                    <p>ক্যাফেইন ছাড়াই প্রাকৃতিকভাবে শরীরের শক্তি বাড়ায়। সারাদিন সতেজ ও কর্মক্ষম থাকুন।</p>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon-wrapper"><i class="fas fa-shield-alt"></i></div>
+                    <h3>🛡️ রোগ প্রতিরোধ ক্ষমতা বাড়ায়</h3>
+                    <p>শক্তিশালী অ্যান্টিঅক্সিডেন্ট ও প্রয়োজনীয় ভিটামিন দিয়ে রোগ প্রতিরোধ ক্ষমতা মজবুত করুন।</p>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon-wrapper"><i class="fas fa-brain"></i></div>
+                    <h3>🧠 মস্তিষ্ক সচল রাখে</h3>
+                    <p>মনোযোগ, স্মৃতিশক্তি ও মানসিক কর্মক্ষমতা বাড়ানোর জন্য প্রাকৃতিক উপাদান সমৃদ্ধ।</p>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon-wrapper"><i class="fas fa-heart"></i></div>
+                    <h3>❤️ হৃদপিণ্ড সুস্থ রাখে</h3>
+                    <p>ওমেগা-৩ ফ্যাটি অ্যাসিড ও হৃদবান্ধব পুষ্টি উপাদান দিয়ে হৃদযন্ত্রের সুস্থতা নিশ্চিত করুন।</p>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon-wrapper"><i class="fas fa-moon"></i></div>
+                    <h3>😴 ভালো ঘুম হয়</h3>
+                    <p>প্রাকৃতিক অ্যাডাপটোজেন আপনার ঘুমের চক্র নিয়ন্ত্রণ করে গভীর ও আরামদায়ক ঘুম দেয়।</p>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon-wrapper"><i class="fas fa-leaf"></i></div>
+                    <h3>🌿 ১০০% প্রাকৃতিক</h3>
+                    <p>কোনো কৃত্রিম রং, স্বাদ বা প্রিজারভেটিভ নেই। শুধুমাত্র বিশুদ্ধ, পরিষ্কার, অর্গানিক উপাদান।</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- প্রোডাক্ট -->
+    <section class="section product-section" id="product">
+        <div class="container">
+            <div class="product-grid">
+                <div class="product-image-side animate-on-scroll">
+                    <div class="product-image-container">
+                        <div class="product-offer-tag">৩০% ছাড়!</div>
+                        <div class="product-main-img">💊</div>
+                    </div>
+                </div>
+                <div class="product-info-side animate-on-scroll">
+                    <div class="product-category">🔥 সবচেয়ে বিক্রিত</div>
+                    <h2 class="product-name">NaturBoost ডেইলি ওয়েলনেস ক্যাপসুল</h2>
+                    <div class="product-rating">
+                        <div class="product-stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span class="product-rating-text">৪.৮/৫ (৩২৮ টি রিভিউ)</span>
+                    </div>
+                    <p class="product-description">
+                        আমাদের প্রধান পণ্য — ২০+ প্রাকৃতিক উপাদান সমৃদ্ধ যার মধ্যে আছে অশ্বগন্ধা, হলুদ, মরিঙ্গা এবং প্রয়োজনীয় ভিটামিন। প্রতিটি ক্যাপসুল সর্বোচ্চ স্বাস্থ্য উপকারিতার জন্য যত্নসহকারে তৈরি।
+                    </p>
+                    <ul class="product-features-list">
+                        <li><i class="fas fa-check"></i> প্রতি বোতলে ৬০ টি ক্যাপসুল (৩০ দিনের সাপ্লাই)</li>
+                        <li><i class="fas fa-check"></i> ১০০% অর্গানিক ও নন-জিএমও সার্টিফাইড</li>
+                        <li><i class="fas fa-check"></i> জিএমপি সার্টিফাইড কারখানায় উৎপাদিত</li>
+                        <li><i class="fas fa-check"></i> কোনো পার্শ্বপ্রতিক্রিয়া নেই — ক্লিনিক্যালি পরীক্ষিত</li>
+                        <li><i class="fas fa-check"></i> সারা বাংলাদেশে ফ্রি ডেলিভারি</li>
+                    </ul>
+                    <div class="product-pricing">
+                        <span class="product-current-price">৳১,৪৯০</span>
+                        <span class="product-old-price">৳২,১০০</span>
+                        <span class="product-save">৳৬১০ সেভ করুন!</span>
+                    </div>
+                    <div class="product-buttons">
+                        <div class="product-quantity">
+                            <button class="qty-btn" onclick="changeQty(-1)">−</button>
+                            <span class="qty-value" id="qtyValue">১</span>
+                            <button class="qty-btn" onclick="changeQty(1)">+</button>
+                        </div>
+                        <a href="https://wa.me/8801XXXXXXXXX?text=আমি%20NaturBoost%20ক্যাপসুল%20অর্ডার%20করতে%20চাই" class="btn btn-primary" target="_blank">
+                            <i class="fas fa-shopping-cart"></i> এখনই কিনুন
+                        </a>
+                        <a href="#contact" class="btn btn-outline">
+                            <i class="fas fa-info-circle"></i> জিজ্ঞাসা
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- উপাদান -->
+    <section class="section ingredients" id="ingredients">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <div class="section-tag"><i class="fas fa-flask"></i> উপাদান সমূহ</div>
+                <h2 class="section-title">প্রকৃতির শক্তিতে তৈরি</h2>
+                <p class="section-subtitle">প্রতিটি উপাদান তার প্রমাণিত স্বাস্থ্য উপকারিতা ও বিশুদ্ধতার জন্য যত্নসহকারে বাছাই করা হয়েছে।</p>
+            </div>
+            <div class="ingredients-grid">
+                <div class="ingredient-card animate-on-scroll">
+                    <span class="ingredient-emoji">🌿</span>
+                    <h4>অশ্বগন্ধা</h4>
+                    <p>মানসিক চাপ কমায় ও শরীরের শক্তি বাড়ায়</p>
+                </div>
+                <div class="ingredient-card animate-on-scroll">
+                    <span class="ingredient-emoji">🟡</span>
+                    <h4>হলুদ</h4>
+                    <p>শক্তিশালী প্রদাহ-বিরোধী ও অ্যান্টিঅক্সিডেন্ট</p>
+                </div>
+                <div class="ingredient-card animate-on-scroll">
+                    <span class="ingredient-emoji">🌱</span>
+                    <h4>মরিঙ্গা</h4>
+                    <p>ভিটামিন, মিনারেল ও অ্যামিনো অ্যাসিড সমৃদ্ধ</p>
+                </div>
+                <div class="ingredient-card animate-on-scroll">
+                    <span class="ingredient-emoji">🫚</span>
+                    <h4>আদা</h4>
+                    <p>হজমে সাহায্য করে ও রোগ প্রতিরোধ ক্ষমতা বাড়ায়</p>
+                </div>
+                <div class="ingredient-card animate-on-scroll">
+                    <span class="ingredient-emoji">🍊</span>
+                    <h4>ভিটামিন সি</h4>
+                    <p>রোগ প্রতিরোধ ক্ষমতা ও ত্বকের সুস্থতায় অপরিহার্য</p>
+                </div>
+                <div class="ingredient-card animate-on-scroll">
+                    <span class="ingredient-emoji">🐟</span>
+                    <h4>ওমেগা-৩</h4>
+                    <p>হৃদপিণ্ড ও মস্তিষ্কের সুস্থতায় সহায়ক</p>
+                </div>
+                <div class="ingredient-card animate-on-scroll">
+                    <span class="ingredient-emoji">🍇</span>
+                    <h4>এল্ডারবেরি</h4>
+                    <p>অ্যান্টিঅক্সিডেন্টে ভরপুর সুস্থতার জন্য</p>
+                </div>
+                <div class="ingredient-card animate-on-scroll">
+                    <span class="ingredient-emoji">🌻</span>
+                    <h4>ভিটামিন ডি</h4>
+                    <p>হাড় ও রোগ প্রতিরোধ ক্ষমতার জন্য জরুরি</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- কিভাবে ব্যবহার করবেন -->
+    <section class="section how-to-use">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <div class="section-tag"><i class="fas fa-clipboard-list"></i> ব্যবহার বিধি</div>
+                <h2 class="section-title">সহজ ৩ ধাপে ব্যবহার করুন</h2>
+                <p class="section-subtitle">NaturBoost আপনার দৈনন্দিন রুটিনে যোগ করুন মাত্র ৩ টি সহজ ধাপে।</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card animate-on-scroll">
+                    <div class="step-number">☀️</div>
+                    <h3>সকালের ডোজ</h3>
+                    <p>সকালে নাস্তার সাথে ১ টি ক্যাপসুল এক গ্লাস পানি দিয়ে খান। সারাদিন থাকুন চাঙ্গা!</p>
+                </div>
+                <div class="step-card animate-on-scroll">
+                    <div class="step-number">💧</div>
+                    <h3>পর্যাপ্ত পানি পান</h3>
+                    <p>সারাদিনে কমপক্ষে ৮ গ্লাস পানি পান করুন। এতে ক্যাপসুলের উপাদান ভালোভাবে শোষিত হবে।</p>
+                </div>
+                <div class="step-card animate-on-scroll">
+                    <div class="step-number">🌙</div>
+                    <h3>রাতের ডোজ</h3>
+                    <p>রাতে খাবারের পরে ১ টি ক্যাপসুল খান। শরীর রাতে রিকভারি করবে ও ঘুম ভালো হবে।</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- রিভিউ -->
+    <section class="section reviews" id="reviews">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <div class="section-tag"><i class="fas fa-comment-dots"></i> গ্রাহক রিভিউ</div>
+                <h2 class="section-title">আমাদের গ্রাহকরা কি বলছেন</h2>
+                <p class="section-subtitle">যারা NaturBoost ব্যবহার করে নিজেদের স্বাস্থ্য পরিবর্তন করেছেন তাদের বাস্তব অভিজ্ঞতা।</p>
+            </div>
+
+            <div class="reviews-stats animate-on-scroll">
+                <div class="reviews-big-number">
+                    <div class="number">৪.৮</div>
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <div class="count">৩২৮ টি রিভিউ</div>
+                </div>
+                <div class="reviews-bars">
+                    <div class="review-bar-row">
+                        <span class="review-bar-label">৫</span>
+                        <div class="review-bar-track"><div class="review-bar-fill" data-width="78"></div></div>
+                        <span class="review-bar-percent">৭৮%</span>
+                    </div>
+                    <div class="review-bar-row">
+                        <span class="review-bar-label">৪</span>
+                        <div class="review-bar-track"><div class="review-bar-fill" data-width="15"></div></div>
+                        <span class="review-bar-percent">১৫%</span>
+                    </div>
+                    <div class="review-bar-row">
+                        <span class="review-bar-label">৩</span>
+                        <div class="review-bar-track"><div class="review-bar-fill" data-width="5"></div></div>
+                        <span class="review-bar-percent">৫%</span>
+                    </div>
+                    <div class="review-bar-row">
+                        <span class="review-bar-label">২</span>
+                        <div class="review-bar-track"><div class="review-bar-fill" data-width="1.5"></div></div>
+                        <span class="review-bar-percent">১.৫%</span>
+                    </div>
+                    <div class="review-bar-row">
+                        <span class="review-bar-label">১</span>
+                        <div class="review-bar-track"><div class="review-bar-fill" data-width="0.5"></div></div>
+                        <span class="review-bar-percent">০.৫%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reviews-grid">
+                <div class="review-card animate-on-scroll">
+                    <div class="review-header">
+                        <div class="review-avatar">আ.হ</div>
+                        <div class="review-info">
+                            <h4>আরিফ হোসেন</h4>
+                            <span>ঢাকা • ২ সপ্তাহ আগে</span>
+                        </div>
+                    </div>
+                    <div class="review-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        <span class="review-verified"><i class="fas fa-check-circle"></i> যাচাইকৃত</span>
+                    </div>
+                    <p class="review-text">৩ সপ্তাহ ধরে NaturBoost খাচ্ছি, সত্যিই পার্থক্য বুঝতে পারছি। কাজের সময় বেশি শক্তি পাচ্ছি, রাতে ঘুমও ভালো হচ্ছে। সবাইকে রেকমেন্ড করছি!</p>
+                </div>
+                <div class="review-card animate-on-scroll">
+                    <div class="review-header">
+                        <div class="review-avatar">স.র</div>
+                        <div class="review-info">
+                            <h4>সাবরিনা রহমান</h4>
+                            <span>চট্টগ্রাম • ১ মাস আগে</span>
+                        </div>
+                    </div>
+                    <div class="review-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        <span class="review-verified"><i class="fas fa-check-circle"></i> যাচাইকৃত</span>
+                    </div>
+                    <p class="review-text">কর্মজীবী মা হিসেবে আমার শক্তি ধরে রাখতে প্রাকৃতিক কিছু দরকার ছিল। NaturBoost দারুণ কাজ করছে! কোনো পার্শ্বপ্রতিক্রিয়া নেই, শুধুই প্রাকৃতিক শক্তি!</p>
+                </div>
+                <div class="review-card animate-on-scroll">
+                    <div class="review-header">
+                        <div class="review-avatar">ম.খ</div>
+                        <div class="review-info">
+                            <h4>মাসুদ খান</h4>
+                            <span>রাজশাহী • ৩ সপ্তাহ আগে</span>
+                        </div>
+                    </div>
+                    <div class="review-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        <span class="review-verified"><i class="fas fa-check-circle"></i> যাচাইকৃত</span>
+                    </div>
+                    <p class="review-text">NaturBoost শুরু করার পর থেকে আমার রোগ প্রতিরোধ ক্ষমতা অনেক বেড়েছে। আগে ঘন ঘন ঠান্ডা লাগতো, এখন আর হয় না। দ্রুত ডেলিভারি পেয়েছি, অনেক ভালো পণ্য!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA সেকশন -->
+    <section class="cta-section">
+        <div class="cta-pattern"></div>
+        <div class="container">
+            <div class="cta-content animate-on-scroll">
+                <h2>আজই শুরু করুন আপনার সুস্থতার যাত্রা! 🎉</h2>
+                <p>২,০০০+ সন্তুষ্ট গ্রাহকের সাথে যোগ দিন যারা ইতিমধ্যে NaturBoost দিয়ে তাদের স্বাস্থ্য পরিবর্তন করেছেন। এখনই অর্ডার করুন এবং ৩০% ছাড় পান!</p>
+                <div class="cta-buttons">
+                    <a href="https://wa.me/8801XXXXXXXXX?text=আমি%20NaturBoost%20অর্ডার%20করতে%20চাই" class="btn-white" target="_blank">
+                        <i class="fab fa-whatsapp"></i> হোয়াটসঅ্যাপে অর্ডার করুন
+                    </a>
+                    <a href="#contact" class="btn-ghost">
+                        <i class="fas fa-envelope"></i> যোগাযোগ করুন
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- যোগাযোগ -->
+    <section class="section contact-section" id="contact">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <div class="section-tag"><i class="fas fa-headset"></i> যোগাযোগ</div>
+                <h2 class="section-title">আমাদের সাথে কথা বলুন</h2>
+                <p class="section-subtitle">কোনো প্রশ্ন আছে? আমরা আপনাকে সাহায্য করতে চাই। মেসেজ পাঠান অথবা সরাসরি যোগাযোগ করুন।</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info animate-on-scroll">
+                    <h3>আপনার স্বাস্থ্য নিয়ে কথা বলি</h3>
+                    <p>অর্ডার করতে চান, পণ্য সম্পর্কে জানতে চান, অথবা স্বাস্থ্য পরামর্শ দরকার — আমরা সবসময় আপনার পাশে আছি!</p>
+
+                    <div class="contact-item">
+                        <div class="contact-item-icon"><i class="fas fa-phone-alt"></i></div>
+                        <div class="contact-item-text">
+                            <label>ফোন</label>
+                            <a href="tel:+8801XXXXXXXXX">+৮৮০ ১XXX-XXXXXX</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon"><i class="fab fa-whatsapp"></i></div>
+                        <div class="contact-item-text">
+                            <label>হোয়াটসঅ্যাপ</label>
+                            <a href="https://wa.me/8801XXXXXXXXX" target="_blank">+৮৮০ ১XXX-XXXXXX</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon"><i class="fas fa-envelope"></i></div>
+                        <div class="contact-item-text">
+                            <label>ইমেইল</label>
+                            <a href="mailto:info@naturboost.com">info@naturboost.com</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div class="contact-item-text">
+                            <label>ঠিকানা</label>
+                            <p>ঢাকা, বাংলাদেশ</p>
+                        </div>
+                    </div>
+
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+
+                <form class="contact-form animate-on-scroll" id="contactForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>আপনার নাম *</label>
+                            <input type="text" placeholder="আপনার পুরো নাম" required>
+                        </div>
+                        <div class="form-group">
+                            <label>মোবাইল নম্বর *</label>
+                            <input type="tel" placeholder="০১XXX-XXXXXX" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>ইমেইল (ঐচ্ছিক)</label>
+                        <input type="email" placeholder="your@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label>বিষয়</label>
+                        <select>
+                            <option value="">বিষয় নির্বাচন করুন</option>
+                            <option>আমি অর্ডার করতে চাই</option>
+                            <option>পণ্য সম্পর্কে জানতে চাই</option>
+                            <option>ডেলিভারি সংক্রান্ত প্রশ্ন</option>
+                            <option>রিটার্ন / রিফান্ড</option>
+                            <option>অন্যান্য</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>আপনার মেসেজ</label>
+                        <textarea placeholder="আপনার প্রশ্ন বা মেসেজ এখানে লিখুন..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary form-submit-btn">
+                        <i class="fas fa-paper-plane"></i> মেসেজ পাঠান
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ফুটার -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="nav-logo">
+                        <div class="logo-icon"><i class="fas fa-leaf"></i></div>
+                        NaturBoost
+                    </a>
+                    <p>প্রিমিয়াম মানের প্রাকৃতিক স্বাস্থ্য সম্পূরক। অর্গানিক উপাদান দিয়ে তৈরি, আপনার সুস্থতার যাত্রায় বিশ্বস্ত সঙ্গী। সারা বাংলাদেশে হাজারো গ্রাহকের ভরসা।</p>
+                </div>
+                <div class="footer-col">
+                    <h4>দ্রুত লিংক</h4>
+                    <a href="#home">হোম</a>
+                    <a href="#features">উপকারিতা</a>
+                    <a href="#product">প্রোডাক্ট</a>
+                    <a href="#reviews">রিভিউ</a>
+                    <a href="#contact">যোগাযোগ</a>
+                </div>
+                <div class="footer-col">
+                    <h4>সাহায্য</h4>
+                    <a href="#">সচরাচর জিজ্ঞাসা</a>
+                    <a href="#">শিপিং নীতি</a>
+                    <a href="#">রিটার্ন নীতি</a>
+                    <a href="#">গোপনীয়তা নীতি</a>
+                    <a href="#">শর্তাবলী</a>
+                </div>
+                <div class="footer-col footer-newsletter">
+                    <h4>নিউজলেটার</h4>
+                    <p>স্বাস্থ্য টিপস ও বিশেষ অফার পেতে সাবস্ক্রাইব করুন।</p>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="আপনার ইমেইল">
+                        <button type="button" id="newsletterBtn"><i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; ২০২৫ <a href="#">NaturBoost</a> | সর্বস্বত্ব সংরক্ষিত | ❤️ দিয়ে বাংলাদেশে তৈরি</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ব্যাক টু টপ -->
+    <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- হোয়াটসঅ্যাপ ফ্লোট -->
+    <div class="whatsapp-float">
+        <div class="whatsapp-tooltip">আমাদের মেসেজ করুন! 💬</div>
+        <a href="https://wa.me/8801XXXXXXXXX?text=আসসালামু%20আলাইকুম!%20NaturBoost%20সম্পর্কে%20জানতে%20চাই" class="whatsapp-link" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- জাভাস্ক্রিপ্ট -->
+    <script>
+        // ========== প্রিলোডার ==========
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('preloader').classList.add('hide');
+            }, 1200);
+        });
+
+        // ========== নেভবার স্ক্রল ==========
+        const navbar = document.getElementById('navbar');
+        const backToTop = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 60);
+            backToTop.classList.toggle('visible', window.scrollY > 500);
+        });
+
+        // ========== মোবাইল মেনু ==========
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileOverlay = document.getElementById('mobileOverlay');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+            mobileOverlay.classList.toggle('active');
+            document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+        });
+
+        function closeMobileMenu() {
+            hamburger.classList.remove('active');
+            mobileMenu.classList.remove('active');
+            mobileOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // ========== পাতা পার্টিকেল ==========
+        const leafContainer = document.getElementById('leafParticles');
+        const leaves = ['🍃', '🌿', '☘️', '🍀', '🌱'];
+        for (let i = 0; i < 12; i++) {
+            const leaf = document.createElement('span');
+            leaf.classList.add('leaf');
+            leaf.textContent = leaves[Math.floor(Math.random() * leaves.length)];
+            leaf.style.left = Math.random() * 100 + '%';
+            leaf.style.fontSize = (Math.random() * 1 + 0.7) + 'rem';
+            leaf.style.animationDuration = (Math.random() * 12 + 10) + 's';
+            leaf.style.animationDelay = (Math.random() * 10) + 's';
+            leafContainer.appendChild(leaf);
+        }
+
+        // ========== স্ক্রল এনিমেশন ==========
+        const animateEls = document.querySelectorAll('.animate-on-scroll');
+        const scrollObs = new IntersectionObserver((entries) => {
+            entries.forEach((entry, i) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => entry.target.classList.add('visible'), i * 80);
+                    scrollObs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        animateEls.forEach(el => scrollObs.observe(el));
+
+        // ========== রিভিউ বার এনিমেশন ==========
+        const reviewBars = document.querySelectorAll('.review-bar-fill');
+        const barObs = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.width = entry.target.dataset.width + '%';
+                    barObs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        reviewBars.forEach(bar => { bar.style.width = '0%'; barObs.observe(bar); });
+
+        // ========== পরিমাণ নিয়ন্ত্রণ ==========
+        const bnNums = ['০','১','২','৩','৪','৫','৬','৭','৮','৯','১০'];
+        let quantity = 1;
+        function changeQty(delta) {
+            quantity = Math.max(1, Math.min(10, quantity + delta));
+            document.getElementById('qtyValue').textContent = bnNums[quantity];
+        }
+
+        // ========== স্মুথ স্ক্রল ==========
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // ========== কন্টাক্ট ফর্ম ==========
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('.form-submit-btn');
+            const orig = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-check-circle"></i> মেসেজ পাঠানো হয়েছে!';
+            btn.style.background = '#059669';
+            setTimeout(() => { btn.innerHTML = orig; btn.style.background = ''; this.reset(); }, 3000);
+        });
+
+        // ========== নিউজলেটার ==========
+        document.getElementById('newsletterBtn').addEventListener('click', function() {
+            const input = this.previousElementSibling;
+            if (input.value) {
+                const orig = this.innerHTML;
+                this.innerHTML = '<i class="fas fa-check"></i>';
+                this.style.background = '#059669';
+                input.value = '';
+                setTimeout(() => { this.innerHTML = orig; this.style.background = ''; }, 2000);
+            }
+        });
+
+        // ========== নেভবার একটিভ লিংক ==========
+        const sections = document.querySelectorAll('section[id]');
+        window.addEventListener('scroll', () => {
+            const scrollPos = window.scrollY + 100;
+            sections.forEach(section => {
+                const top = section.offsetTop;
+                const height = section.offsetHeight;
+                const id = section.getAttribute('id');
+                const link = document.querySelector(`.nav-links a[href="#${id}"]`);
+                if (link && !link.classList.contains('nav-cta')) {
+                    if (scrollPos >= top && scrollPos < top + height) {
+                        document.querySelectorAll('.nav-links a:not(.nav-cta)').forEach(l => l.style.color = '');
+                        link.style.color = 'var(--primary)';
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
